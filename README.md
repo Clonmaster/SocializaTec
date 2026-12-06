@@ -6,3 +6,4 @@ Esta es la red social del ITSJR :D
 - Moreno Vega Pedro Daniel - 25590675
 - Gutierrez Garcia Valeria - 25590291
 - Omar Medina Marin - 25590607
+- Chavez Mendoza Angel Gabriel - 25590317
