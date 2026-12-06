@@ -2,5 +2,5 @@
 Esta es la red social del ITSJR :D 
 
 
-Desarrollado por:
+# Desarrollado por:
 - Moreno Vega Pedro Daniel - 25590675
