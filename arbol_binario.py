@@ -1,72 +1,71 @@
-# Fase 1: El nodo del árbol
+import json
+import os
 
 class NodoArbol:
-    def __init__(self, folio):
-        self.folio = folio
+    def __init__(self, nombre_completo, correo):
+        self.clave = nombre_completo
+        self.correo = correo
         self.izquierdo = None
         self.derecho = None
-        
-#Fase 2: El gestor del árbol
 
 class ArbolBinarioBusqueda:
-    def __init__(self):
+    def __init__(self, archivo_usuarios="usuarios.json"):
         self.raiz = None
+        self.archivo_usuarios = archivo_usuarios
+        self.cargar_desde_usuarios()
         
-    def insertar(self,folio):
-        #Si el árbol está vacío, el nuevo nodo se convierte en la raíz
+    def insertar(self, nombre_completo, correo): #O(log n) promedio
         if self.raiz is None:
-            self.raiz = NodoArbol(folio)
-            print(f"Raíz plantada: {folio}")
+            self.raiz = NodoArbol(nombre_completo, correo)
         else:
-            #Si ya hay una raíz, delegamos a un método recursivo
-            self._insertar_recursivo (self.raiz, folio)
+            self._insertar_recursivo (self.raiz, nombre_completo, correo)
             
-    def _insertar_recursivo(self, nodo_actual, folio):
-        #REGLA DEL BST: Menores a la izquierda
-        if folio < nodo_actual.folio:
+    def _insertar_recursivo(self, nodo_actual, nombre_completo, correo):
+        clave_nueva = nombre_completo.lower()
+        if clave_nueva < nodo_actual.clave:
             if nodo_actual.izquierdo is None:
-                nodo_actual.izquierdo = NodoArbol(folio)
-                print(f"Insertado {folio} a la izquierda de {nodo_actual.folio}")
+                nodo_actual.izquierdo = NodoArbol(nombre_completo, correo)
             else:
-                self._insertar_recursivo(nodo_actual.izquierdo, folio)
-        #REGLA DEL BST: Mayores a la derecha
-        elif folio > nodo_actual.folio:
+                self._insertar_recursivo(nodo_actual.izquierdo, nombre_completo, correo)
+        elif clave_nueva > nodo_actual.clave:
             if nodo_actual.derecho is None:
-                nodo_actual.derecho = NodoArbol(folio)
-                print(f"Insertado {folio} a la derecha de {nodo_actual.folio}")
+                nodo_actual.derecho = NodoArbol(nombre_completo, correo)
             else:
-                self._insertar_recursivo(nodo_actual.derecho, folio)
+                self._insertar_recursivo(nodo_actual.derecho, nombre_completo, correo)
+    def buscar(self, nombre_buscado):
+        return self._buscar_recursivo(self.raiz, nombre_buscado.strip().lower())
+    
+    def _buscar_recursivo(self,nodo_actual, clave_buscada):
+        if nodo_actual is None:
+            return None
+        if clave_buscada == nodo_actual.clave:
+            return nodo_actual
+        elif clave_buscada < nodo_actual.clave:
+            return self._buscar_recursivo(nodo_actual.izquierdo, clave_buscada)
         else:
-            print(f"El folio: {folio} ya existe dentro del árbol. No se permiten duplicados")
-            
-    def buscar(self,folio):
-        if self.raiz is None:
-            print(f"El folio: {folio} no existe en el árbol")
-        else:
-            self._buscar_recursivo(self.raiz, folio)
-            
-        
-    def _buscar_recursivo(self,nodo_actual, folio):
-        if folio == nodo_actual.folio or folio == nodo_actual.izquierdo or folio == nodo_actual.derecho:
-            print(f"El folio: {folio} existe dentro del árbol")
-        elif nodo_actual.izquierdo is None or nodo_actual.derecho is None:
-            print(f"El folio: {folio} no existe dentro del árbol")  
-        elif folio<nodo_actual.folio:          
-            self._buscar_recursivo(nodo_actual.izquierdo, folio)
-        elif folio>nodo_actual.folio:
-            self._buscar_recursivo(nodo_actual.derecho,folio)
-            
-            
-            
-            
-#PRUEBA
-sistema_tickets = ArbolBinarioBusqueda()
-sistema_tickets.insertar(5000) #Raíz
-sistema_tickets.insertar(2000) #Izquierda
-sistema_tickets.insertar(7000) #Derecha
-sistema_tickets.insertar(8500) #Derecha de 7000
+            return self._buscar_recursivo(nodo_actual.derecho, clave_buscada)
 
-sistema_tickets.buscar(8500)
-sistema_tickets.buscar(850)
+    def mostrar_in_order(self):
+        """Recorrido In-Order: imprime usuarios en orden alfabético"""
+        if self.raiz is None:
+            print("\n\tNo hay usuarios registrados en el directorio. \n")
+            return
+        self._in_order_recursivo(self.raiz)
+
+    def _in_order_recursivo(self, nodo_actual):
+        if nodo_actual is not None:
+            self._in_order_recursivo(nodo_actual.izquierdo)
+            print(f"\t{nodo_actual.nombre_completo} ({nodo_actual.correo})")
+            self._in_order_recursivo(nodo_actual.derecho)
+
+    def cargar_desde_usuarios(self):
+         if not os.path.exists(self.archivo_usuarios):
+            return
+            with open(self.archivo_usuarios, "r", encoding="utf-8") as f:
+                usuarios = json.load(f)
+
+            for correo, datos in usuarios.items():
+                nombre_completo = f"{datos['nombre']} {datos['apellido']}"
+                self.insertar(nombre_completo, correo)
 
 
