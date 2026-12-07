@@ -7,3 +7,4 @@ Esta es la red social del ITSJR :D
 - Gutierrez Garcia Valeria - 25590291
 - Omar Medina Marin - 25590607
 - Chavez Mendoza Angel Gabriel - 25590317
+- Leyja Galindo Angelica Concepcion - 22590432
