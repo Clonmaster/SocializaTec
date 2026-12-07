@@ -1,6 +1,6 @@
 from pila import Pila
 from quicksort import quicksort, obtener_lista_publicaciones
-from arbolBinario import ArbolBinarioBusqueda
+from arbol_binario import ArbolBinarioBusqueda
 from mezcla_natural import mezcla_natural_publicaciones
 from busquedas import busqueda_binaria_autor
 import os
