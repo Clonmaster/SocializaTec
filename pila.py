@@ -81,7 +81,7 @@ class Pila:
     def show(self) -> None:
         if self.is_empty():
             print("\n *** No hay publicaciones *** \n")
-            print("\n="*35+"=\n")
+            print("="*35+"=\n")
             return
 
         nodo_actual = self.cima
@@ -91,7 +91,7 @@ class Pila:
             print(f"\t {nodo_actual.contenido}\n")
             print(f"\n\t\t Estado: {nodo_actual.estado}\n")
             nodo_actual = nodo_actual.siguiente
-            print("\n="*35+"=\n")
+            print("="*35+"=\n")
 
     def guardar_en_archivo(self) -> None:
         datos = []
