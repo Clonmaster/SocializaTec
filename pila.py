@@ -8,7 +8,7 @@ class Nodo:
         self.contenido = contenido
         self.estado = estado
         self.autor = autor
-        self.siguiente: Optional['Nodo'] = None
+        self.siguiente: Optional["Nodo"] = None
 
 class Pila:
     def __init__(self, archivo: str = "publicaciones.json"):
@@ -86,14 +86,14 @@ class Pila:
 
         nodo_actual = self.cima
         while nodo_actual is not None:
-            print(f"\n\t publicacion de {nodo_actual.estado}\n")
+            print(f"\n\t Publicación de {nodo_actual.autor}\n")
             print(f"\n\t Titulo: {nodo_actual.titulo}\n")
             print(f"\t {nodo_actual.contenido}\n")
             print(f"\n\t\t Estado: {nodo_actual.estado}\n")
             nodo_actual = nodo_actual.siguiente
             print("\n="*35+"=\n")
 
-    def guardar_en_archivos(self) -> None:
+    def guardar_en_archivo(self) -> None:
         datos = []
         nodo_actual = self.cima
         while nodo_actual is not None:
