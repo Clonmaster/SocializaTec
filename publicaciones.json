@@ -1,0 +1,20 @@
+[
+    {
+        "titulo": "Hoy es la presentacion ",
+        "contenido": "Estoy nerviosa pero saldrá bien",
+        "estado": "Nerviosa",
+        "autor": "Angelica Leyja"
+    },
+    {
+        "titulo": "Hola soy Omar",
+        "contenido": "Me gusta programar y dormir",
+        "estado": "Soñoliento",
+        "autor": "Omar Medina"
+    },
+    {
+        "titulo": "Esta es la primer publicacion",
+        "contenido": "Bienvenidos, es un placer ser el primero aqui",
+        "estado": "Emocionado",
+        "autor": "Pedro Moreno"
+    }
+]
