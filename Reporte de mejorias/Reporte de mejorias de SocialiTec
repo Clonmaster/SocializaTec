@@ -1,0 +1,26 @@
+# Reporte de mejoras (no relacionadas con errores) — SOCIALIZA-TEC
+
+## Resumen
+Mejoras de **calidad, mantenibilidad, UX y consistencia** Recomendaciones para elevar el nivel del proyecto , no corresponden a defectos de funcionamiento ya reportados.
+
+## Tabla de mejoras 
+
+| ID | Severidad | Módulo | Mejora |
+| M001 | Media | `feed.py` | `directorioUsuarios` reconstruye el `ArbolBinarioBusqueda` desde `usuarios.json` en cada llamada. Reutilizar una instancia a nivel de módulo o cachear el árbol para evitar O(n log n) innecesario por cada entrada al directorio. |
+| M002 | Baja | `main.py`, `feed.py`, `inicio_sesion.py` | `os.system('cls')` solo funciona en Windows. Usar `os.system('cls' if os.name == 'nt' else 'clear')` o una función `limpiar_pantalla()` centralizada para portabilidad. |
+
+## Detalle de mejoras relevantes
+
+### MJ-01 — Reutilizar el árbol de usuarios
+- **Archivo:** `feed.py`, `directorioUsuarios`
+- **Situación:** `arbol_usuarios = ArbolBinarioBusqueda()` se ejecuta en cada entrada al directorio, recargando y reconstruyendo el árbol desde JSON.
+- **Impacto:** Costo O(n log n) repetido innecesariamente; si el archivo crece, la entrada al directorio se vuelve lenta.
+- **Recomendación:** Crear el árbol una vez a nivel de módulo (o cachearlo con invalidación al registrar usuario) y reutilizarlo.
+
+### MJ-02 — Limpieza de pantalla multiplataforma
+- **Archivos:** `main.py`, `feed.py`, `inicio_sesion.py`
+- **Recomendación:** Centralizar en una función: def limpiar_pantalla():
+
+## Conclusión
+
+Las dos mejoras reportadas son de **calidad y portabilidad**, no de correctitud funcional. No afectan el arranque ni el flujo principal, pero sí la experiencia y la mantenibilidad del proyecto.    

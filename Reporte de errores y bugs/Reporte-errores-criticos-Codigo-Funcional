@@ -1,0 +1,10 @@
+# Reporte de errores — SOCIALIZA-TEC
+
+## Resumen
+
+## Tabla de errores
+
+| ID | Severidad | Módulo | Título | Pasos para reproducir | Esperado | Obtenido | Estado |
+|---|---|---|---|---|---|---|---|
+| E01 | Error crítico | `busquedas.py` | Resultados de búsqueda por autor desordenados | 1. Login 2. Crear 3 publicaciones del mismo autor con títulos A, C, B 3. Menú 3 → buscar autor → ver perfil | Publicaciones en orden alfabético | Orden alterado (se agrega el encontrado, luego izquierda y derecha con `append`) | Abierto |
+| E02 | Error crítico | `quicksort.py` | `quicksort` falla con listas de enteros o dicts sin la clave | 1. `quicksort([3,1,2])` 2. `quicksort([{"x":1}], clave="autor")` | Ordena o error claro | `TypeError`/`KeyError`/`AttributeError` | Abierto |
