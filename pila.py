@@ -13,7 +13,7 @@ class Nodo:
 class Pila:
     def __init__(self, archivo: str = "publicaciones.json"):
         self.cima: Optional[Nodo] = None
-        self.archivo  = archivo
+        self.archivo = archivo
         self.cargar_desde_archivo()
 
     def is_empty(self) -> bool:
@@ -28,14 +28,19 @@ class Pila:
 
     def pop(self) -> Optional[Tuple[str, str, str, str]]:
         if self.is_empty():
-            print("\n *** No hay publicaciones *** \n")
+            print("\t - - - NO HAY PUBLICACIONES :C - - -")
             return None
 
         nodo_eliminado = self.cima
         self.cima = self.cima.siguiente
         self.guardar_en_archivo()
 
-        return (nodo_eliminado.titulo, nodo_eliminado.contenido, nodo_eliminado.estado, nodo_eliminado.autor)
+        return (
+            nodo_eliminado.titulo,
+            nodo_eliminado.contenido,
+            nodo_eliminado.estado,
+            nodo_eliminado.autor,
+        )
 
     def pop_por_autor(self, autor_buscado: str) -> Optional[str]:
         if self.is_empty():
@@ -65,7 +70,7 @@ class Pila:
 
         return publicacion_eliminada
 
-    def peek(self) -> Optional[Tuple[str,str]]:
+    def peek(self) -> Optional[Tuple[str, str]]:
         if self.is_empty():
             return None
         return self.cima.titulo, self.cima.autor
@@ -80,18 +85,18 @@ class Pila:
 
     def show(self) -> None:
         if self.is_empty():
-            print("\n *** No hay publicaciones *** \n")
-            print("="*35+"=\n")
+            print("\n                        NO HAY PUBLICACIONES\n")
+            print(" ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n\n")
             return
 
         nodo_actual = self.cima
         while nodo_actual is not None:
             print(f"\n\t Publicación de {nodo_actual.autor}\n")
-            print(f"\n\t Titulo: {nodo_actual.titulo}\n")
-            print(f"\t {nodo_actual.contenido}\n")
-            print(f"\n\t\t Estado: {nodo_actual.estado}\n")
+            print(f"\n\t - - {nodo_actual.titulo} - -\n")
+            print(f"\t{nodo_actual.contenido}")
+            print(f"\n\t\tEstado: {nodo_actual.estado}\n")
             nodo_actual = nodo_actual.siguiente
-            print("="*35+"=\n")
+            print(" ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n\n")
 
     def guardar_en_archivo(self) -> None:
         datos = []
@@ -101,7 +106,7 @@ class Pila:
                 "titulo": nodo_actual.titulo,
                 "contenido": nodo_actual.contenido,
                 "estado": nodo_actual.estado,
-                "autor": nodo_actual.autor
+                "autor": nodo_actual.autor,
             })
             nodo_actual = nodo_actual.siguiente
 
@@ -109,7 +114,7 @@ class Pila:
             with open(self.archivo, "w", encoding="utf-8") as f:
                 json.dump(datos, f, indent=4, ensure_ascii=False)
         except (IOError, OSError) as e:
-                print(f"\n\t[Error] No se puede guardar '{self.archivo}': {e}")
+            print(f"\n\t[Error] No se puede guardar '{self.archivo}': {e}")
 
     def cargar_desde_archivo(self) -> None:
         if not os.path.exists(self.archivo):
@@ -119,8 +124,9 @@ class Pila:
             with open(self.archivo, "r", encoding="utf-8") as f:
                 datos = json.load(f)
         except (json.JSONDecodeError, IOError) as e:
-                    print(f"\n\t[Error] No se puede cargar '{self.archivo}': {e}")
-                    return
+            print(f"\n\t[Error] No se puede cargar '{self.archivo}': {e}")
+            return
+
         for pub in reversed(datos):
             if all(k in pub for k in ("titulo", "contenido", "estado", "autor")):
                 self.push(
@@ -128,6 +134,5 @@ class Pila:
                     pub["contenido"],
                     pub["estado"],
                     pub["autor"],
-                    guardar=False
+                    guardar=False,
                 )
-        
