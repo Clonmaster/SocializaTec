@@ -31,7 +31,7 @@ def dividir_natural(archivo, temporal1, temporal2):
             registro = linea.rstrip("\n")
 
             if not registro:
-                continuea
+                continue
 
             clave = registro.split("|")[0].lower()
 
