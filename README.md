@@ -9,3 +9,4 @@ Esta es la red social del ITSJR :D
 - Chavez Mendoza Angel Gabriel - 25590317
 - Paz Martínez Arlette - 24590592
 - Leyja Galindo Angelica Concepcion - 22590432
+- Luciano Hernández Brian Joshua - 25590270
